@@ -11,9 +11,9 @@
             <li {% if '/' == request.path %} class="nav-item active mr-3" {% else %}class="nav-item mr-3"{% endif %}>
               <a class="nav-link" href={% url 'pages:index' %}>Home</a>
             </li>
-            <li class="nav-item mr-3">
+            <li {% if '/listings/' == request.path %} class="nav-item active mr-3" {% else %}class="nav-item mr-3"{% endif %}>
               {% comment %} listings {% endcomment %}
-              <a class="nav-link" href="listings.html">Restaurants</a>
+              <a class="nav-link" href={% url 'listings:index' %}>Restaurants</a>
             </li>
             <li {% if '/about' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item mr-3" {% endif %}>
               <a class="nav-link" href={% url 'pages:about' %}>About</a>
