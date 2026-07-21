@@ -1,9 +1,12 @@
 from django.shortcuts import render
 from listings.models import Listing
+from django.utils import timezone
 # Create your views here.
 def index(request):
-    listings = Listing.objects.order_by('-list_date')
-    context = {'listings': listings}
+    listings = Listing.objects.order_by('-list_date').filter(is_published=True)[:3]
+    top_rated = Listing.objects.order_by('-rating').filter(is_published=True)[:3]
+    current_time = timezone.localtime().time()
+    context = {'listings': listings, 'current_time': current_time, 'top_rated': top_rated}
     return render(request, 'pages/index.html', context)
 def about(request):
     return render(request, 'pages/about.html')
