@@ -34,3 +34,9 @@ price_choices = {
     'Average': 'Average',
     'Premium': 'Premium',
 }
+
+position_choices = {
+    "Editor": "Editor",
+    "Manger": "Manager",
+    "Chief writer": "Chief writer",
+}
