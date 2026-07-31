@@ -8,6 +8,8 @@ class Staff(models.Model):
     email = models.CharField(max_length=50)
     position = models.CharField(max_length=100, choices=position_choices.items(),default='')
     hire_date = models.DateTimeField(auto_now_add=True)
+    is_promo = models.BooleanField(default=False)
+    bio = models.TextField(blank=True)
 
     def __str__(self):
         return self.name
