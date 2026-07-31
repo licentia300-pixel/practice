@@ -15,7 +15,8 @@ def index(request):
     return render(request, 'pages/index.html', context)
 def about(request):
     staffs = Staff.objects.order_by('-hire_date')[:3]
-    context = {"staffs": staffs}
+    features = Staff.objects.filter(is_promo=True)
+    context = {"staffs": staffs, "features": features}
     return render(request, 'pages/about.html', context)
 def home(request):
     return render(request, 'pages/index.html')

@@ -41,17 +41,21 @@
             </p>
           </div>
           <div class="col-md-4 mt-4 mt-md-0">
+          {% if features %}
+          {% for feature in features %}
             <div class="card shadow-sm">
               {% comment %} kyle {% endcomment %}
-              <img class="card-img-top" src="static/img/staffs/kyle.jpg" alt="Food curator" />
+              <img class="card-img-top" src={{feature.portrait.url}} alt={{feature.position}} />
               <div class="card-body">
-                <h5 class="card-title mb-2">Featured Curator</h5>
-                <h6 class="text-danger mb-3">Kyle Chan</h6>
+                <h5 class="card-title mb-2">Featured {{feature.position}}</h5>
+                <h6 class="text-danger mb-3">{{feature.name | title}}</h6>
                 <p class="card-text mb-0">
-                  Kyle explores the city’s newest restaurants and highlights the best food experiences for every occasion.
+                  {{feature.bio}}
                 </p>
               </div>
             </div>
+          {% endfor %}
+          {% endif %}
           </div>
         </div>
       </div>
