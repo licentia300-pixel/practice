@@ -162,7 +162,12 @@
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-clock"></i> Open Status:
-                    <span class="float-right">{% if current_time >= listing.opening_hours %}Open{% else %}Closed{% endif %}</span>
+                    <span class="float-right">{% if listing.opening_hours > listing.closing_hours %}
+                  {% if current_time >= listing.opening_hours or current_time < listing.closing_hours %}Open{% else %}Closed{% endif %}
+                  {% else %}
+                    {% if current_time >= listing.opening_hours and current_time < listing.closing_hours %}Open{% else %}Closed{% endif %}
+                  {% endif %}
+                </span>
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-wifi"></i> Amenities:
@@ -182,7 +187,7 @@
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-calendar-alt"></i> Opening Hours:
-                    <span class="float-right">{{listing.opening_hours}}</span>
+                    <span class="float-right">{{listing.opening_hours}} - {{listing.closing_hours}}</span>
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-phone"></i> Contact:
@@ -195,6 +200,11 @@
             <div class="row mb-5">
               <div class="col-md-12">
                 <h3 class="mb-3">Description</h3>
+                {% if listing.room_type.all %}
+                {% for room_type in listing.room_type.all %}
+                <span class="badge badge-success">{{room_type.name | title}}</span>
+                {% endfor %}
+                {% endif %}
                 <p>
                 {{listing.description}} 
                 </p>
@@ -248,6 +258,7 @@
             <form>
               <div class="form-group">
                 <input type="hidden" name="listing_id" value="{{listing.id}}" />
+                <input type="hidden" name="address" value="{{listing.address}}" />
                 <input type="hidden" name="chef_email" value="{{listing.chef.email}}" />
                 {% if user.is_authenticated %}
                 <input type="hidden" name="user_id" value="{{user.id}}" />

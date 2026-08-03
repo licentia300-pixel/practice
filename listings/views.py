@@ -52,12 +52,16 @@ def search(request):
     paginator = Paginator(queryset_list, 3)
     page_number = request.GET.get('page')
     paged_listings = paginator.get_page(page_number)
+    get_params = request.GET.copy()
+    get_params.pop('page', None)
+    clean_query = get_params.urlencode()
     context = {'listings': paged_listings,
                 'current_time': current_time,
                 'category_choices': category_choices,
                 'district_choices': district_choices,
                 'price_choices': price_choices,
-                'values':request.GET
+                'values':request.GET,
+                'clean_query': clean_query,
 }
 
 

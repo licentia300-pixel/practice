@@ -11,6 +11,7 @@ def contact(request):
         email = request.POST.get('email')
         chef_email = request.POST.get('chef_email')
         message = request.POST.get('message')
+        address = request.POST.get('address')
         listing = request.POST.get('listing')
         listing_id = request.POST.get('listing_id')
         phone = request.POST.get('phone')
@@ -23,7 +24,7 @@ def contact(request):
                 messages.error(request, "You have already booked this restaurant")
                 return redirect('listings:listing', listing_id=listing_id)
         contact = Contact(listing = listing, listing_id = listing_id, name = name, email = email,
-                        message = message, phone = phone, contact_date = contact_date, user_id = user_id, chef_email = chef_email)
+                        message = message, phone = phone, contact_date = contact_date, user_id = user_id, chef_email = chef_email, address = address)
         contact.save()
         '''send_mail(
             "Reservation Request",

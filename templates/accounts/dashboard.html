@@ -50,6 +50,7 @@
                 <tr>
                 <td>{{contact.listing_id}}</td>
                 <td>{{contact.listing | title}}</td>
+                <td>{{contact.address | title}}</td>
                 <td>Central District</td>
                 <td>
                     <a class="badge badge-success" href="{% url 'contacts:edit_contact' contact.id %}">Edit</a>
@@ -58,8 +59,8 @@
                 </td>
                 {% comment %} listing {% endcomment %}
                 <td><a class="btn btn-outline-danger btn-sm" href="{% url 'listings:listing' contact.listing_id %}">View Restaurant</a></td>
-                {% endfor %}
                 </tr>
+                {% endfor %}
             </tbody>
             </table>
             {% endif %}
