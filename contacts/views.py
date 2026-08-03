@@ -46,7 +46,7 @@ def edit_contact(request, contact_id):
             return redirect('accounts:dashboard')
     else:
         form = ContactForm(instance=contact)
-    context = {'form': form}
+    context = {'form': form, 'contact': contact}
     return render(request, 'contacts/edit_contact.html', context)
 
 def delete_contact(request, contact_id):

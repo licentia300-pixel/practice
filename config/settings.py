@@ -52,7 +52,7 @@ LOCAL_APPS = [
     'contacts.apps.ContactsConfig',
 ]
 
-THIRD_PARTY_APPS = ['debug_toolbar',]
+THIRD_PARTY_APPS = ['debug_toolbar', 'widget_tweaks',]
 
 INSTALLED_APPS = DJANGO_APPS + LOCAL_APPS + THIRD_PARTY_APPS
 
